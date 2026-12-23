@@ -10,6 +10,10 @@ and date at the release.
 - The migration contract covers an app whose dependency test holds a literal list of packages:
   adding `@ngne/editor-ui` to that list and asserting its exact version is an allowed change,
   listed before and after (docs/SPEC.md §14, docs/MIGRATION.md §2).
+- The migration contract covers an app whose provenance test lists the directories its copies
+  lived in: asserting that the directories the package replaced hold no file is an allowed
+  change, listed before and after; the copies left keep their rows (docs/SPEC.md §14,
+  docs/MIGRATION.md §2).
 
 ## 0.1.0 (2026-11-26)
 

@@ -560,6 +560,9 @@ Acceptance in every migration:
     - **Literal dependency list:** a dependency test that holds a literal list of the app's
       packages, rather than reading the app's stack list, adds `@ngne/editor-ui` to that list
       and asserts its exact version.
+    - **Listed copy directories:** a provenance test that lists the directories its copies
+      lived in, rather than reading only its rows, asserts that the directories the package
+      replaced hold no file. The copies left keep their rows, and the test still asserts them.
     - **Tests of replaced modules:** rewritten against the public API, or retired on the
       owner's approved list (MIGRATION §2 step 9). A test of a file the package now provides,
       such as the app's token stylesheet, is retired the same way.
@@ -567,8 +570,9 @@ Acceptance in every migration:
   (§12), and the tests retired on the owner's approved list, each naming the package test that
   covers it.
 - The app's dependency and provenance tests change no assertion, except a literal dependency
-  list as above: they pass once the pin is exact and the app's own stack list names the
-  package (step 1), and once the copy rows of the deleted files retire (step 4).
+  list and listed copy directories as above: they pass once the pin is exact and the app's own
+  stack list names the package (step 1), and once the copy rows of the deleted files retire
+  (step 4).
   Inlining the package in the app's Vitest configuration for unit tests that need fresh
   package state (MIGRATION §2 step 9) changes no assertion either.
 - BRIEF §8 budgets met.
