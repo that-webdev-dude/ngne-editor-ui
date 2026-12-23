@@ -2,7 +2,14 @@
 
 All notable changes to `@ngne/editor-ui`. The package follows semantic versions; in 0.x a
 minor version may break the API and a patch never does (docs/SPEC.md §13). Each release has a
-section here, written when it is released.
+section here. Changes since the last release are under Unreleased; that section takes its version
+and date at the release.
+
+## Unreleased
+
+- The migration contract covers an app whose dependency test holds a literal list of packages:
+  adding `@ngne/editor-ui` to that list and asserting its exact version is an allowed change,
+  listed before and after (docs/SPEC.md §14, docs/MIGRATION.md §2).
 
 ## 0.1.0 (2026-11-26)
 
